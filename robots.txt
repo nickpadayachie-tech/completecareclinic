@@ -1,0 +1,14 @@
+# Complete Care Clinic — robots.txt
+User-agent: *
+Allow: /
+
+# Form handler and error page are not content pages
+Disallow: /contact.php
+Disallow: /404.html
+
+# Do not crawl source/working files
+Disallow: /*.docx$
+Disallow: /*.doc$
+Disallow: /*.zip$
+
+Sitemap: https://www.completecareclinic.co.za/sitemap.xml
