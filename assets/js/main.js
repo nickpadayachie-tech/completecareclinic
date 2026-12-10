@@ -256,7 +256,7 @@
 
       var data = new FormData(form);
 
-      fetch(form.getAttribute("action") || "/contact.php", {
+      fetch(form.getAttribute("action") || "contact.php", {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
