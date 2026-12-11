@@ -9,10 +9,20 @@
   /* ---------- Header state ---------- */
   var header = doc.querySelector("[data-header]");
   var ticking = false;
+  var headerOn = 32;
+  var headerOff = 8;
 
   function updateHeader() {
     if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
+    var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    var scrolled = header.classList.contains("is-scrolled");
+
+    if (!scrolled && y > headerOn) {
+      header.classList.add("is-scrolled");
+    } else if (scrolled && y < headerOff) {
+      header.classList.remove("is-scrolled");
+    }
+
     ticking = false;
   }
 
@@ -289,7 +299,7 @@
         })
         .catch(function () {
           showStatus(
-            "Sorry, something went wrong. Please try again, or email romona.joseph.79@gmail.com directly.",
+            "Sorry, something went wrong. Please try again, or email romonaj@completecareclinic.co.za directly.",
             "error"
           );
         })
@@ -302,4 +312,57 @@
         });
     });
   }
+
+  /* ---------- Cookie consent ---------- */
+  var consentKey = "ccc-consent-v1";
+  var cookieBanner = doc.querySelector("[data-cookie-banner]");
+
+  function readConsent() {
+    try {
+      return window.localStorage.getItem(consentKey);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveConsent(value) {
+    try {
+      window.localStorage.setItem(consentKey, value);
+    } catch (error) {}
+
+    if (cookieBanner) {
+      if (cookieBanner.contains(doc.activeElement)) doc.activeElement.blur();
+      cookieBanner.hidden = true;
+    }
+  }
+
+  function openCookieBanner(focusAccept) {
+    if (!cookieBanner) return;
+    cookieBanner.hidden = false;
+
+    if (focusAccept) {
+      var accept = cookieBanner.querySelector("[data-cookie-accept]");
+      if (accept) accept.focus();
+    }
+  }
+
+  if (cookieBanner && !readConsent()) openCookieBanner(false);
+
+  doc.querySelectorAll("[data-cookie-accept]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      saveConsent("accepted");
+    });
+  });
+
+  doc.querySelectorAll("[data-cookie-decline]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      saveConsent("declined");
+    });
+  });
+
+  doc.querySelectorAll("[data-cookie-settings]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      openCookieBanner(true);
+    });
+  });
 })();
